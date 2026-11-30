@@ -24,6 +24,7 @@ import ch.ivyteam.ivy.security.exec.Sudo;
  */
 public final class RuleEngineBridge {
 
+  static final String INFO = "ruleManagementInfo()";
   static final String MODELS = "ruleManagementModels()";
   static final String VERSIONS = "ruleManagementVersions(String)";
   static final String ACTIVATE = "ruleManagementActivate(String,Integer,String)";
@@ -43,6 +44,11 @@ public final class RuleEngineBridge {
       Ivy.log().warn("Rule management: cannot look up the rule engine", ex);
       return false;
     }
+  }
+
+  /** editorLink: the start of the DMN editor dialog */
+  public static RuleEngineAnswer info() {
+    return call(INFO, null);
   }
 
   /** The stored models and the .dmn files of the projects, see {@link RuleModel} */
