@@ -9,6 +9,8 @@
   <modules>
     <!-- Ivy connector: Business Rule Task, versions of the DMN models, the DMN engine -->
     <module>rule-engine</module>
+    <!-- the DMN editor dialog: a project of its own, the KIE editor is big -->
+    <module>rule-engine-editor</module>
     <!-- Axon Ivy Portal, built from source alongside the rules projects -->
     <module>portal-components</module>
     <module>portal</module>
