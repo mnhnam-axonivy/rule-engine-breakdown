@@ -769,6 +769,8 @@ ch.ivy.addon.portalkit.ui.jsf:
       UserAssignment: Benutzerzuordnung
       UserSelectionLabel: Benutzer suchen, der dieser Rolle hinzugefügt werden soll
     RuleManagement:
+      Activate: "Aktivieren"
+      ActivateRefused: "Kann nicht live gehen: ändert Felder, die die Prozesse zuordnen"
       Activated: "Aktiviert"
       ActiveVersion: "Aktive Version"
       Author: "Autor"
@@ -779,11 +781,15 @@ ch.ivy.addon.portalkit.ui.jsf:
       FieldChanges: "Kann nicht live gehen, ändert Felder, die die Prozesse zuordnen. Zuerst ändert ein Entwickler die .dmn-Datei des Projekts genauso, ordnet die Felder in seinen Business Rule Tasks zu und deployt es."
       FileOfProject: "{0} aus Projekt {1}"
       Messages:
+        Activated: "Version {1} von {0} ist aktiv."
         MoreFindings: "… und {0} weitere Befunde."
+        RolledBack: "{0} ist auf Version {1} zurückgesetzt."
       NoActiveVersion: "Keine aktiv"
       NoRules: "Keine Regeln gefunden. Eine Regel ist eine .dmn-Datei eines Projekts oder ein gespeichertes Modell."
       NotStored: "Noch nicht gespeichert"
       Refresh: "Aktualisieren"
+      RollBack: "Zurücksetzen"
+      RollBackHint: "Die Version aktivieren, die vor der aktuellen aktiv war"
       Rule: "Regel"
       ShowVersions: "Versionen anzeigen"
       Source:

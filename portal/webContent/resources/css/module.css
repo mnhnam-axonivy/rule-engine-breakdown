@@ -5673,7 +5673,8 @@ body.edit-mode {
   margin-right: 0.25rem;
 }
 
-.rule-table .rule-actions-column {
+.rule-table .rule-actions-column,
+.rule-versions-table .rule-actions-column {
   width: 7rem;
   white-space: nowrap;
 }

@@ -89,6 +89,39 @@ public class RuleManagementBean implements Serializable {
     }
   }
 
+  public void activate(RuleVersion version) {
+    if (!allowed()) {
+      return;
+    }
+    RuleEngineAnswer answer = RuleEngineBridge.activate(versionsOf.name(), version.version(), author());
+    if (answer.isOk()) {
+      info(cms("Messages/Activated", versionsOf.name(), version.version()));
+    } else {
+      error(answer.error());
+    }
+    reloadAfterChange();
+  }
+
+  public void rollback() {
+    if (!allowed()) {
+      return;
+    }
+    RuleEngineAnswer answer = RuleEngineBridge.rollback(versionsOf.name(), author());
+    if (answer.isOk()) {
+      info(cms("Messages/RolledBack", versionsOf.name(), RuleVersion.of(answer.map()).version()));
+    } else {
+      error(answer.error());
+    }
+    reloadAfterChange();
+  }
+
+  private void reloadAfterChange() {
+    String name = versionsOf.name();
+    load();
+    versionsOf = models.stream().filter(model -> model.name().equals(name)).findFirst().orElse(versionsOf);
+    loadVersions();
+  }
+
   // ── what the page shows ───────────────────────────────────────────────────────
 
   /** EL sees only the components of a record, so derived values come from here. */
@@ -130,6 +163,10 @@ public class RuleManagementBean implements Serializable {
     return false;
   }
 
+  private static String author() {
+    return Ivy.session().getSessionUserName();
+  }
+
   private void error(RuleEngineError error) {
     var context = FacesContext.getCurrentInstance();
     context.addMessage(null, FacesMessageUtils.sanitizedMessage(FacesMessage.SEVERITY_ERROR, error.message(), null));
@@ -140,6 +177,11 @@ public class RuleManagementBean implements Serializable {
       context.addMessage(null, FacesMessageUtils.sanitizedMessage(FacesMessage.SEVERITY_WARN,
           cms("Messages/MoreFindings", details.size() - MAX_FINDINGS), null));
     }
+  }
+
+  private static void info(String message) {
+    FacesContext.getCurrentInstance().addMessage(null,
+        FacesMessageUtils.sanitizedMessage(FacesMessage.SEVERITY_INFO, message, null));
   }
 
   private static String cms(String key, Object... params) {
