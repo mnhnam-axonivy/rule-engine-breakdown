@@ -7,6 +7,8 @@
   <name>Axon Ivy Rules Engine</name>
 
   <modules>
+    <!-- Ivy connector: Business Rule Task, versions of the DMN models, the DMN engine -->
+    <module>rule-engine</module>
     <!-- Axon Ivy Portal, built from source alongside the rules projects -->
     <module>portal-components</module>
     <module>portal</module>
