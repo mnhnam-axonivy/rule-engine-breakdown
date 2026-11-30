@@ -21,3 +21,6 @@ node_modules/
 # IntelliJ (the VS Code settings in .vscode/ are shared on purpose)
 .idea/
 *.iml
+
+# vscode-designer: Node.js and pnpm of package-vscode-extension.ps1 and .sh
+vscode-designer/.tools/

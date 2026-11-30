@@ -1,3 +1,12 @@
 {
-    "axonivy.engine.releaseTrain": "14"
+    "axonivy.engine.releaseTrain": "nightly-14",
+    "axonivy.project.excludePattern": "**/{target,bin,vscode-designer}/**",
+    "java.import.exclusions": [
+        "**/node_modules/**",
+        "**/.metadata/**",
+        "**/archetype-resources/**",
+        "**/META-INF/maven/**",
+        "**/vscode-designer/**"
+    ],
+    "java.compile.nullAnalysis.mode": "disabled"
 }

@@ -1,5 +1,6 @@
 import { IVY_ICONS_CODEPOINTS, type IvyIconsId } from '@axonivy/ui-icons';
 import { createFont, woff2 } from 'fonteditor-core';
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
@@ -179,7 +180,16 @@ export async function generateIconThemes() {
   const ivyIconsFontSource = resolve(dirname(ivyIconsPackage), IVY_ICONS_SRC_GEN, IVY_ICONS_FONT_FILE);
 
   await mkdir(outputDirectory, { recursive: true });
-  const ivyIconThemeColored = await themeColored();
+  let ivyIconThemeColored: IconTheme;
+  try {
+    ivyIconThemeColored = await themeColored();
+  } catch (error) {
+    if (existsSync(resolve(outputDirectory, `${IVY_ICON_THEME_COLORED_NAME}.json`))) {
+      console.warn(`${error}: the icon themes of the last build stay.`);
+      return;
+    }
+    throw error;
+  }
   const ivyIconThemeMonochrome = makeMonochrome(ivyIconThemeColored);
 
   await Promise.all([
