@@ -6,10 +6,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Map;
 
 import com.axonivy.utils.rule.engine.dmn.ProjectDmnFiles;
 import com.axonivy.utils.rule.engine.engine.DmnEngine;
 import com.axonivy.utils.rule.engine.engine.RuleEngineClient;
+import com.axonivy.utils.rule.engine.evaluation.Evaluator;
+import com.axonivy.utils.rule.engine.evaluation.entity.EvaluateRequest;
+import com.axonivy.utils.rule.engine.evaluation.entity.EvaluateResponse;
 import com.axonivy.utils.rule.engine.version.ModelDeployer;
 import com.axonivy.utils.rule.engine.version.VersionStore;
 import com.axonivy.utils.rule.engine.version.entity.ModelVersion;
@@ -19,7 +23,7 @@ import com.axonivy.utils.rule.engine.version.entity.VersionSource;
 import ch.ivyteam.ivy.application.project.Project;
 
 /**
- * Java API of the Axon Ivy Rules Engine: manage the versions of DMN models.
+ * Java API of the Axon Ivy Rules Engine: evaluate decisions and manage the versions of DMN models.
  * <p>This is the API for a Rules UI. The versions are stored in the file area of the application, see
  * {@link VersionStore}. Decisions are evaluated by the DMN engine of the Kogito JIT executor, in this JVM, see
  * {@link RuleEngineClient}. A change is live as soon as the call returns.</p>
@@ -55,6 +59,28 @@ public final class RuleEngine {
   /** Replaces the DMN engine of {@link #client()}, e.g. by a stand-in in tests; null for the default one. */
   public static void engine(DmnEngine replacement) {
     engine = replacement;
+  }
+
+  /**
+   * Evaluates a decision with the active version of a model.
+   *
+   * @param model name of the model, the name of the .dmn file without extension
+   * @param decision name of the decision, or null to evaluate all decisions of the model
+   * @param input values by the name of the DMN input
+   */
+  public static EvaluateResponse evaluate(String model, String decision, Map<String, Object> input) {
+    var store = VersionStore.current();
+    return Evaluator.evaluate(client(), store, store.active(model),
+        EvaluateRequest.builder().decision(decision).input(input).build());
+  }
+
+  /**
+   * Evaluates a decision with a specific version, active or not, e.g. a draft for a test run before it goes live.
+   */
+  public static EvaluateResponse evaluate(String model, int version, String decision, Map<String, Object> input) {
+    var store = VersionStore.current();
+    return Evaluator.evaluate(client(), store, store.version(model, version),
+        EvaluateRequest.builder().decision(decision).input(input).build());
   }
 
   /** @return all versions of a model, newest first */
