@@ -5654,3 +5654,47 @@ body.edit-mode {
 .ui-focused:focus, .action-column-icon-button:focus {
   outline: 0.2rem solid var(--ivy-primary-lightest-color) !important;
 }
+
+/* =================== RULE MANAGEMENT (Admin Settings) ======================
+   The tab of the Axon Ivy Rules Engine: its rules.
+   Only shown when a rule engine project is in the security context. */
+.rule-management-intro {
+  max-width: 60rem;
+  color: var(--portal-detail-label-color, var(--text-color));
+}
+
+.rule-table .rule-file,
+.rule-muted {
+  color: var(--ivy-primary-color-grey-medium);
+  font-size: var(--small-font-size, 0.875rem);
+}
+
+.rule-table .rule-file .ti {
+  margin-right: 0.25rem;
+}
+
+.rule-table .rule-count-column {
+  width: 7rem;
+}
+
+.rule-badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 1rem;
+  font-size: var(--small-font-size, 0.875rem);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: var(--ivy-primary-color-grey-pale);
+  color: var(--ivy-primary-color-grey-dark);
+}
+
+.rule-badge-active {
+  background: var(--ivy-tertinary-color-green-light);
+  color: hsl(164, 59%, 22%);
+}
+
+.rule-badge-new {
+  background: var(--ivy-tertinary-color-orange-light);
+  color: hsl(27, 80%, 32%);
+}

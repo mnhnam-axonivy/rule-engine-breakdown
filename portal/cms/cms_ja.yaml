@@ -765,6 +765,19 @@ ch.ivy.addon.portalkit.ui.jsf:
       TitlePage: ロールの管理
       UserAssignment: ユーザーの割り当て
       UserSelectionLabel: このロールに追加するユーザーを検索
+    RuleManagement:
+      ActiveVersion: "有効なバージョン"
+      Decisions: "デシジョン"
+      Description: "Axon Ivy Rules Engine のビジネスルール（DMN デシジョンテーブル）です。保存するたびに新しいバージョンが作成され、このアプリケーションに保存されます。ここで保存したバージョンがデプロイによって置き換えられることはありません。"
+      FileOfProject: "{1} プロジェクトの {0}"
+      NoActiveVersion: "有効なバージョンなし"
+      NoRules: "ルールが見つかりません。ルールとは、プロジェクトの .dmn ファイル、または保存済みのモデルです。"
+      NotStored: "未保存"
+      Refresh: "更新"
+      Rule: "ルール"
+      TitlePage: "ルール管理"
+      VersionLabel: "バージョン {0}"
+      Versions: "バージョン数"
     SecurityMemberDisplayName:
       filterByUsername: ユーザー名でフィルタリング
       filterToSee: さらに表示するにはフィルタリング
