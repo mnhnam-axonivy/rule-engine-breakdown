@@ -1,0 +1,97 @@
+package com.axonivy.portal.bean;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+
+import com.axonivy.portal.components.util.FacesMessageUtils;
+import com.axonivy.portal.rule.RuleEngineAnswer;
+import com.axonivy.portal.rule.RuleEngineBridge;
+import com.axonivy.portal.rule.RuleModel;
+
+import ch.ivy.addon.portalkit.util.PermissionUtils;
+import ch.ivyteam.ivy.environment.Ivy;
+
+/**
+ * The tab "Rule Management" of the Admin Settings: the rules (DMN models) of the Axon Ivy Rules Engine. Everything
+ * goes through {@link RuleEngineBridge}.
+ */
+@Named
+@ViewScoped
+public class RuleManagementBean implements Serializable {
+
+  private static final long serialVersionUID = 1L;
+
+  private String loadProblem;
+  private List<RuleModel> models = new ArrayList<>();
+  private List<RuleModel> filteredModels;
+
+  @PostConstruct
+  public void init() {
+    load();
+  }
+
+  /** Reads the models again. */
+  public void refresh() {
+    load();
+  }
+
+  private void load() {
+    if (!allowed()) {
+      return;
+    }
+    RuleEngineAnswer answer = RuleEngineBridge.models();
+    if (answer.isOk()) {
+      models = answer.list().stream().map(RuleModel::of).toList();
+      loadProblem = null;
+    } else {
+      models = List.of();
+      loadProblem = answer.error().message();
+    }
+    filteredModels = null;
+  }
+
+  // ── what the page shows ───────────────────────────────────────────────────────
+
+  /** EL sees only the components of a record, so derived values come from here. */
+  public String decisionNames(RuleModel model) {
+    return String.join(", ", model.decisions());
+  }
+
+  // ── helpers ───────────────────────────────────────────────────────────────────
+
+  /** Admin Settings are for administrators; the bean checks it again, the tab is not the only way in. */
+  private static boolean allowed() {
+    if (PermissionUtils.isSessionUserHasAdminRole()) {
+      return true;
+    }
+    FacesContext.getCurrentInstance().addMessage(null, FacesMessageUtils.sanitizedMessage(FacesMessage.SEVERITY_ERROR,
+        Ivy.cms().co("/ch.ivy.addon.portalkit.ui.jsf/permission/noPermission"), null));
+    return false;
+  }
+
+  // ── getters and setters ───────────────────────────────────────────────────────
+
+
+  public String getLoadProblem() {
+    return loadProblem;
+  }
+
+  public List<RuleModel> getModels() {
+    return models;
+  }
+
+  public List<RuleModel> getFilteredModels() {
+    return filteredModels;
+  }
+
+  public void setFilteredModels(List<RuleModel> filteredModels) {
+    this.filteredModels = filteredModels;
+  }
+}
