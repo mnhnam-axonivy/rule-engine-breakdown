@@ -6,9 +6,12 @@ import java.util.Map;
 
 /**
  * A stored DMN model, or the .dmn file of a project that is not stored yet.
+ *
+ * @param pendingVersion a draft from a project, newer than the active version; null if there is none
  */
 public record RuleModel(String name, boolean stored, Integer activeVersion, Integer latestVersion, int versionCount,
-    List<String> decisions, String project, String file) implements Serializable {
+    List<String> decisions, String project, String file, Integer pendingVersion, String pendingFrom)
+    implements Serializable {
 
   /** The keys of a model in the answer of ruleManagementModels(). */
   private interface Field {
@@ -20,6 +23,8 @@ public record RuleModel(String name, boolean stored, Integer activeVersion, Inte
     String DECISIONS = "decisions";
     String PROJECT = "project";
     String FILE = "file";
+    String PENDING_VERSION = "pendingVersion";
+    String PENDING_FROM = "pendingFrom";
   }
 
   public static RuleModel of(Map<String, Object> model) {
@@ -32,7 +37,9 @@ public record RuleModel(String name, boolean stored, Integer activeVersion, Inte
         model.get(Field.VERSION_COUNT) instanceof Number count ? count.intValue() : 0,
         decisions instanceof List<?> list ? list.stream().map(String::valueOf).toList() : List.of(),
         text(model.get(Field.PROJECT)),
-        text(model.get(Field.FILE)));
+        text(model.get(Field.FILE)),
+        number(model.get(Field.PENDING_VERSION)),
+        text(model.get(Field.PENDING_FROM)));
   }
 
   static Integer number(Object value) {
