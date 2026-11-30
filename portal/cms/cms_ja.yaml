@@ -766,6 +766,8 @@ ch.ivy.addon.portalkit.ui.jsf:
       UserAssignment: ユーザーの割り当て
       UserSelectionLabel: このロールに追加するユーザーを検索
     RuleManagement:
+      Activate: "有効化"
+      ActivateRefused: "有効化できません: プロセスがマッピングするフィールドを変更します"
       Activated: "有効化日時"
       ActiveVersion: "有効なバージョン"
       Author: "作成者"
@@ -776,11 +778,15 @@ ch.ivy.addon.portalkit.ui.jsf:
       FieldChanges: "有効化できません。プロセスがマッピングするフィールドを変更します。開発者がまずプロジェクトの .dmn ファイルを同じように変更し、Business Rule Task でフィールドをマッピングしてデプロイする必要があります。"
       FileOfProject: "{1} プロジェクトの {0}"
       Messages:
+        Activated: "{0} のバージョン {1} が有効になりました。"
         MoreFindings: "…ほか {0} 件の指摘があります。"
+        RolledBack: "{0} をバージョン {1} にロールバックしました。"
       NoActiveVersion: "有効なバージョンなし"
       NoRules: "ルールが見つかりません。ルールとは、プロジェクトの .dmn ファイル、または保存済みのモデルです。"
       NotStored: "未保存"
       Refresh: "更新"
+      RollBack: "ロールバック"
+      RollBackHint: "現在のバージョンの前に有効だったバージョンを有効にします"
       Rule: "ルール"
       ShowVersions: "バージョンを表示"
       Source:

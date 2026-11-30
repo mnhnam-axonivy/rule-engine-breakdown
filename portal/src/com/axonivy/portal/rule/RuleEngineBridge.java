@@ -26,6 +26,8 @@ public final class RuleEngineBridge {
 
   static final String MODELS = "ruleManagementModels()";
   static final String VERSIONS = "ruleManagementVersions(String)";
+  static final String ACTIVATE = "ruleManagementActivate(String,Integer,String)";
+  static final String ROLLBACK = "ruleManagementRollback(String,String)";
 
   private RuleEngineBridge() {}
 
@@ -50,6 +52,15 @@ public final class RuleEngineBridge {
   /** The versions of a model, newest first, see {@link RuleVersion} */
   public static RuleEngineAnswer versions(String model) {
     return call(VERSIONS, params("model", model));
+  }
+
+  public static RuleEngineAnswer activate(String model, int version, String author) {
+    return call(ACTIVATE, params("model", model, "version", version, "author", author));
+  }
+
+  /** Activates the version that was active before the current one */
+  public static RuleEngineAnswer rollback(String model, String author) {
+    return call(ROLLBACK, params("model", model, "author", author));
   }
 
   private static RuleEngineAnswer call(String signature, Map<String, Object> params) {

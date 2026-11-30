@@ -765,6 +765,8 @@ ch.ivy.addon.portalkit.ui.jsf:
       UserAssignment: User assignment
       UserSelectionLabel: Search user to add to this role
     RuleManagement:
+      Activate: "Activate"
+      ActivateRefused: "Cannot go live: it changes fields that the processes map"
       Activated: "Activated"
       ActiveVersion: "Active version"
       Author: "Author"
@@ -775,11 +777,15 @@ ch.ivy.addon.portalkit.ui.jsf:
       FieldChanges: "Cannot go live, it changes fields that the processes map. A developer first changes the .dmn file of the project the same way, maps the fields in its Business Rule Tasks and deploys it."
       FileOfProject: "{0} of project {1}"
       Messages:
+        Activated: "Version {1} of {0} is active."
         MoreFindings: "… and {0} more findings."
+        RolledBack: "{0} is rolled back to version {1}."
       NoActiveVersion: "None active"
       NoRules: "No rules found. A rule is a .dmn file of a project, or a stored model."
       NotStored: "Not stored yet"
       Refresh: "Refresh"
+      RollBack: "Roll back"
+      RollBackHint: "Activate the version that was active before the current one"
       Rule: "Rule"
       ShowVersions: "Show versions"
       Source:

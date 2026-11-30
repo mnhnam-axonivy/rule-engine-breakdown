@@ -118,8 +118,22 @@
             </div>
           </h:panelGroup>
         </p:column>
+        <p:column headerText="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/action')}" styleClass="rule-actions-column text-center">
+          <p:commandButton id="activate-version" icon="ti ti-player-play"
+            title="#{ivy.cms.co(cmsPath.concat(empty version.fieldChanges ? 'Activate' : 'ActivateRefused'))}"
+            ariaLabel="#{ivy.cms.co(cmsPath.concat(empty version.fieldChanges ? 'Activate' : 'ActivateRefused'))}"
+            rendered="#{version.status ne 'ACTIVE'}" disabled="#{not empty version.fieldChanges}"
+            styleClass="rounded-button portal-icon-btn portal-icon-btn--sm portal-icon-btn--plain"
+            action="#{ruleManagementBean.activate(version)}" process="@this"
+            update="@form :#{cc.clientId}:rule-management" />
+        </p:column>
       </p:dataTable>
-      <div class="flex flex-wrap justify-content-end align-items-center gap-3 mt-3">
+      <div class="flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+        <p:commandButton id="rollback-rule" icon="ti ti-arrow-back-up" styleClass="ui-button-outlined"
+          value="#{ivy.cms.co(cmsPath.concat('RollBack'))}" title="#{ivy.cms.co(cmsPath.concat('RollBackHint'))}"
+          disabled="#{ruleManagementBean.versionsOf.activeVersion == null}"
+          actionListener="#{ruleManagementBean.rollback}" process="@this"
+          update="@form :#{cc.clientId}:rule-management" />
         <p:commandButton id="close-versions" type="button" styleClass="ui-button-flat"
           value="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/common/close')}" onclick="PF('ruleVersionsDialog').hide()" />
       </div>

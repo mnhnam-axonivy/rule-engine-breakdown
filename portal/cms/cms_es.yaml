@@ -768,6 +768,8 @@ ch.ivy.addon.portalkit.ui.jsf:
       UserAssignment: Asignación de usuarios
       UserSelectionLabel: Buscar usuario para añadir a este rol
     RuleManagement:
+      Activate: "Activar"
+      ActivateRefused: "No puede activarse: cambia campos que los procesos asignan"
       Activated: "Activada"
       ActiveVersion: "Versión activa"
       Author: "Autor"
@@ -778,11 +780,15 @@ ch.ivy.addon.portalkit.ui.jsf:
       FieldChanges: "No puede activarse, cambia campos que los procesos asignan. Primero, un desarrollador cambia el archivo .dmn del proyecto de la misma manera, asigna los campos en sus Business Rule Tasks y lo despliega."
       FileOfProject: "{0} del proyecto {1}"
       Messages:
+        Activated: "La versión {1} de {0} está activa."
         MoreFindings: "… y {0} hallazgos más."
+        RolledBack: "{0} se revirtió a la versión {1}."
       NoActiveVersion: "Ninguna activa"
       NoRules: "No se encontraron reglas. Una regla es un archivo .dmn de un proyecto o un modelo guardado."
       NotStored: "Aún no guardado"
       Refresh: "Actualizar"
+      RollBack: "Revertir"
+      RollBackHint: "Activar la versión que estaba activa antes de la actual"
       Rule: "Regla"
       ShowVersions: "Mostrar versiones"
       Source:
