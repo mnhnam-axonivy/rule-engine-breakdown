@@ -5656,7 +5656,7 @@ body.edit-mode {
 }
 
 /* =================== RULE MANAGEMENT (Admin Settings) ======================
-   The tab of the Axon Ivy Rules Engine: its rules.
+   The tab of the Axon Ivy Rules Engine: its rules and their versions.
    Only shown when a rule engine project is in the security context. */
 .rule-management-intro {
   max-width: 60rem;
@@ -5671,6 +5671,11 @@ body.edit-mode {
 
 .rule-table .rule-file .ti {
   margin-right: 0.25rem;
+}
+
+.rule-table .rule-actions-column {
+  width: 7rem;
+  white-space: nowrap;
 }
 
 .rule-table .rule-count-column {
@@ -5694,7 +5699,22 @@ body.edit-mode {
   color: hsl(164, 59%, 22%);
 }
 
-.rule-badge-new {
+.rule-badge-new,
+.rule-badge-draft,
+.rule-badge-approved {
   background: var(--ivy-tertinary-color-orange-light);
   color: hsl(27, 80%, 32%);
+}
+
+.rule-badge-retired {
+  color: var(--ivy-primary-color-grey-medium);
+}
+
+.rule-versions-table .rule-description-column {
+  min-width: 12rem;
+}
+
+/* authors of project versions are Maven coordinates: long words */
+.rule-versions-table td {
+  overflow-wrap: anywhere;
 }

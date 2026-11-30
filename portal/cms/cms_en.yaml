@@ -765,18 +765,39 @@ ch.ivy.addon.portalkit.ui.jsf:
       UserAssignment: User assignment
       UserSelectionLabel: Search user to add to this role
     RuleManagement:
+      Activated: "Activated"
       ActiveVersion: "Active version"
+      Author: "Author"
+      ChangeDescription: "What changed"
+      Created: "Created"
       Decisions: "Decisions"
       Description: "Business rules of the Axon Ivy Rules Engine, as DMN decision tables. Every save is a new version, stored by this application. A version saved here is never replaced by a deployment."
+      FieldChanges: "Cannot go live, it changes fields that the processes map. A developer first changes the .dmn file of the project the same way, maps the fields in its Business Rule Tasks and deploys it."
       FileOfProject: "{0} of project {1}"
+      Messages:
+        MoreFindings: "… and {0} more findings."
       NoActiveVersion: "None active"
       NoRules: "No rules found. A rule is a .dmn file of a project, or a stored model."
       NotStored: "Not stored yet"
       Refresh: "Refresh"
       Rule: "Rule"
+      ShowVersions: "Show versions"
+      Source:
+        API: "API"
+        PORTAL: "Portal"
+        PROJECT: "Project"
+      SourceHeader: "Source"
+      Status:
+        ACTIVE: "Active"
+        APPROVED: "Approved"
+        DRAFT: "Draft"
+        RETIRED: "Retired"
+      StatusHeader: "Status"
       TitlePage: "Rule Management"
+      Version: "Version"
       VersionLabel: "Version {0}"
       Versions: "Versions"
+      VersionsOf: "Versions of {0}"
     SecurityMemberDisplayName:
       filterByUsername: Filter by user name
       filterToSee: Filter to see more

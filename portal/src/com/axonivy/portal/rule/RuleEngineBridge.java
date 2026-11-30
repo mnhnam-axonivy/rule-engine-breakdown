@@ -1,5 +1,6 @@
 package com.axonivy.portal.rule;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.apache.commons.collections4.CollectionUtils;
@@ -24,6 +25,7 @@ import ch.ivyteam.ivy.security.exec.Sudo;
 public final class RuleEngineBridge {
 
   static final String MODELS = "ruleManagementModels()";
+  static final String VERSIONS = "ruleManagementVersions(String)";
 
   private RuleEngineBridge() {}
 
@@ -45,6 +47,11 @@ public final class RuleEngineBridge {
     return call(MODELS, null);
   }
 
+  /** The versions of a model, newest first, see {@link RuleVersion} */
+  public static RuleEngineAnswer versions(String model) {
+    return call(VERSIONS, params("model", model));
+  }
+
   private static RuleEngineAnswer call(String signature, Map<String, Object> params) {
     try {
       Map<String, Object> response = IvyAdapterService.startSubProcessInSecurityContext(signature, params);
@@ -57,5 +64,13 @@ public final class RuleEngineBridge {
       Ivy.log().error("Rule management: the call " + signature + " failed", ex);
       return RuleEngineAnswer.failure(RuleEngineError.FAILED, ex.getMessage());
     }
+  }
+
+  private static Map<String, Object> params(Object... namesAndValues) {
+    var params = new LinkedHashMap<String, Object>();
+    for (int i = 0; i < namesAndValues.length; i += 2) {
+      params.put((String) namesAndValues[i], namesAndValues[i + 1]);
+    }
+    return params;
   }
 }
