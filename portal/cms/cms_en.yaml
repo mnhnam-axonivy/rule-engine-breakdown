@@ -766,6 +766,7 @@ ch.ivy.addon.portalkit.ui.jsf:
       UserSelectionLabel: Search user to add to this role
     RuleManagement:
       Activate: "Activate"
+      ActivatePending: "Activate version {0}"
       ActivateRefused: "Cannot go live: it changes fields that the processes map"
       Activated: "Activated"
       ActiveVersion: "Active version"
@@ -776,13 +777,17 @@ ch.ivy.addon.portalkit.ui.jsf:
       Description: "Business rules of the Axon Ivy Rules Engine, as DMN decision tables. Every save is a new version, stored by this application. A version saved here is never replaced by a deployment."
       FieldChanges: "Cannot go live, it changes fields that the processes map. A developer first changes the .dmn file of the project the same way, maps the fields in its Business Rule Tasks and deploys it."
       FileOfProject: "{0} of project {1}"
+      KeepActive: "Keep version {0}"
+      KeepActiveHint: "Retire version {0} of the application. The active version stays live."
       Messages:
         Activated: "Version {1} of {0} is active."
         MoreFindings: "… and {0} more findings."
+        PendingRetired: "Version {1} of {0} is retired. Version {2} stays active."
         RolledBack: "{0} is rolled back to version {1}."
       NoActiveVersion: "None active"
       NoRules: "No rules found. A rule is a .dmn file of a project, or a stored model."
       NotStored: "Not stored yet"
+      Pending: "The application provides a new version {0} ({1}). It is not active yet: do you want to activate it?"
       Refresh: "Refresh"
       RollBack: "Roll back"
       RollBackHint: "Activate the version that was active before the current one"
