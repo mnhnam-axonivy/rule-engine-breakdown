@@ -5656,8 +5656,13 @@ body.edit-mode {
 }
 
 /* =================== RULE MANAGEMENT (Admin Settings) ======================
-   The tab of the Axon Ivy Rules Engine: its rules and their versions.
+   The tab of the Axon Ivy Rules Engine: its rules, their versions and the DMN editor of Apache KIE.
    Only shown when a rule engine project is in the security context. */
+/* the tab view is a flex item of its card: with the editor, whose bar is narrow, it would shrink to its content */
+.admin-setting-card > .admin-setting-tab:has(.rule-management) {
+  width: 100%;
+}
+
 .rule-management-intro {
   max-width: 60rem;
   color: var(--portal-detail-label-color, var(--text-color));
@@ -5709,6 +5714,12 @@ body.edit-mode {
 
 .rule-badge-retired {
   color: var(--ivy-primary-color-grey-medium);
+}
+
+/* the DMN editor dialog of the rule engine project; it takes the height of the tab */
+.rule-editor-frame {
+  height: calc(100vh - 13rem);
+  min-height: 36rem;
 }
 
 .rule-versions-table .rule-description-column {

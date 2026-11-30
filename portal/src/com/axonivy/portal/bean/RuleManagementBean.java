@@ -1,6 +1,8 @@
 package com.axonivy.portal.bean;
 
 import java.io.Serializable;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -28,8 +30,9 @@ import ch.ivy.addon.portalkit.util.PermissionUtils;
 import ch.ivyteam.ivy.environment.Ivy;
 
 /**
- * The tab "Rule Management" of the Admin Settings: the rules (DMN models) of the Axon Ivy Rules Engine and their
- * versions. Everything goes through {@link RuleEngineBridge}.
+ * The tab "Rule Management" of the Admin Settings: the rules (DMN models) of the Axon Ivy Rules Engine, their
+ * versions, and the DMN editor to change them. Everything goes through {@link RuleEngineBridge}; the editor is the
+ * dialog RuleEditor of the rule engine project, in an iframe (rule-management.js).
  */
 @Named
 @ViewScoped
@@ -39,12 +42,16 @@ public class RuleManagementBean implements Serializable {
   private static final String CMS = "/ch.ivy.addon.portalkit.ui.jsf/components/RuleManagement/";
   private static final int MAX_FINDINGS = 12;
 
+  private String editorLink;
   private String loadProblem;
   private List<RuleModel> models = new ArrayList<>();
   private List<RuleModel> filteredModels;
 
   private RuleModel versionsOf;
   private List<RuleVersion> versions = new ArrayList<>();
+
+  private boolean editing;
+  private String editorUrl;
 
   @PostConstruct
   public void init() {
@@ -60,6 +67,8 @@ public class RuleManagementBean implements Serializable {
     if (!allowed()) {
       return;
     }
+    RuleEngineAnswer info = RuleEngineBridge.info();
+    editorLink = info.isOk() ? (String) info.map().get("editorLink") : null;
     RuleEngineAnswer answer = RuleEngineBridge.models();
     if (answer.isOk()) {
       models = answer.list().stream().map(RuleModel::of).toList();
@@ -69,6 +78,38 @@ public class RuleManagementBean implements Serializable {
       loadProblem = answer.error().message();
     }
     filteredModels = null;
+  }
+
+  // ── the editor ────────────────────────────────────────────────────────────────
+
+  /** Opens the active version of a rule, or the .dmn file of its project if it is not stored yet. */
+  public void edit(RuleModel model) {
+    open(model.name(), null);
+  }
+
+  /** Opens a version from the list of versions. */
+  public void editVersion(RuleVersion version) {
+    open(versionsOf.name(), version.version());
+  }
+
+  private void open(String model, Integer version) {
+    if (!allowed()) {
+      return;
+    }
+    if (StringUtils.isBlank(editorLink)) {
+      error(new RuleEngineError(RuleEngineError.FAILED, cms("Messages/EditorNotFound"), List.of()));
+      return;
+    }
+    editorUrl = editorLink + "?model=" + URLEncoder.encode(model, StandardCharsets.UTF_8)
+        + (version == null ? "" : "&version=" + version);
+    editing = true;
+  }
+
+  /** The dialog says it is closed: back to the rules, which it may have changed. */
+  public void closeEditor() {
+    editing = false;
+    editorUrl = null;
+    load();
   }
 
   // ── versions ──────────────────────────────────────────────────────────────────
@@ -240,5 +281,13 @@ public class RuleManagementBean implements Serializable {
 
   public List<RuleVersion> getVersions() {
     return versions;
+  }
+
+  public boolean isEditing() {
+    return editing;
+  }
+
+  public String getEditorUrl() {
+    return editorUrl;
   }
 }
